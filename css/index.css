@@ -1,0 +1,517 @@
+/* ============================================
+   TODO APP - PROFESSIONAL LAYOUT CSS
+   Perfect spacing, alignment, and visual hierarchy
+   ============================================ */
+
+/* -------------------- RESET & BASE -------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+
+/* Main container - proper centering */
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* -------------------- HEADING -------------------- */
+h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: white;
+    text-align: center;
+    margin-bottom: 35px;
+    text-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    letter-spacing: -0.5px;
+    text-transform: capitalize;
+}
+
+/* -------------------- INPUT SECTION - Proper Layout -------------------- */
+/* Input field */
+#todo-input {
+    width: 500px;
+    max-width: 90vw;
+    padding: 16px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#todo-input:focus {
+    outline: none;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-2px);
+}
+
+/* Add button */
+#add-btn {
+    width: 500px;
+    max-width: 90vw;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 40px;
+    font-family: inherit;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#add-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+}
+
+#add-btn:active {
+    transform: translateY(0);
+}
+
+/* -------------------- TODO LIST CONTAINER -------------------- */
+#todo-list {
+    width: 500px;
+    max-width: 90vw;
+    list-style: none;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 0 auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    min-height: 250px;
+    transition: all 0.3s ease;
+}
+
+/* -------------------- INDIVIDUAL TASK ITEMS -------------------- */
+#todo-list li {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    animation: fadeSlideIn 0.35s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#todo-list li:hover {
+    transform: translateX(6px);
+    border-color: #667eea;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.15);
+    background: #fafbff;
+}
+
+/* Last item ka margin hatana */
+#todo-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* -------------------- CHECKBOX STYLES -------------------- */
+#todo-list li input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    cursor: pointer;
+    accent-color: #667eea;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+}
+
+#todo-list li input[type="checkbox"]:hover {
+    transform: scale(1.1);
+}
+
+#todo-list li input[type="checkbox"]:checked {
+    accent-color: #10b981;
+}
+
+/* -------------------- TASK TEXT -------------------- */
+#todo-list li span {
+    flex: 1;
+    font-size: 16px;
+    font-weight: 500;
+    color: #1f2937;
+    padding: 4px 6px;
+    word-break: break-word;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+    line-height: 1.4;
+}
+
+/* Completed task - line through */
+#todo-list li span[style*="line-through"],
+#todo-list li span.completed {
+    text-decoration: line-through !important;
+    color: #9ca3af;
+    font-weight: 400;
+}
+
+/* Hover effect on task text (edit indicator) */
+#todo-list li span:hover:not([style*="line-through"]) {
+    background: #f1f5f9;
+    padding-left: 12px;
+    cursor: text;
+}
+
+/* -------------------- DELETE BUTTON -------------------- */
+#todo-list li button {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    flex-shrink: 0;
+    letter-spacing: 0.3px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#todo-list li button:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: scale(1.03);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+#todo-list li button:active {
+    transform: scale(0.97);
+}
+
+/* -------------------- EMPTY STATE MESSAGE -------------------- */
+#todo-list:empty {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#todo-list:empty::before {
+    content: "📋 No tasks yet";
+    display: block;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 500;
+    color: #6b7280;
+    background: #f9fafb;
+    padding: 40px 20px;
+    border-radius: 14px;
+    width: 100%;
+}
+
+#todo-list:empty::after {
+    content: "Add your first task above ✨";
+    display: block;
+    text-align: center;
+    font-size: 13px;
+    color: #9ca3af;
+    margin-top: 12px;
+}
+
+/* -------------------- RESPONSIVE LAYOUT -------------------- */
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+    body {
+        padding: 80px 40px;
+    }
+    
+    h1 {
+        font-size: 3.2rem;
+        margin-bottom: 45px;
+    }
+    
+    #todo-input,
+    #add-btn,
+    #todo-list {
+        width: 600px;
+    }
+    
+    #todo-input,
+    #add-btn {
+        padding: 18px 24px;
+        font-size: 17px;
+    }
+    
+    #todo-list {
+        padding: 24px;
+    }
+    
+    #todo-list li {
+        padding: 16px 20px;
+        gap: 16px;
+    }
+    
+    #todo-list li span {
+        font-size: 17px;
+    }
+    
+    #todo-list li button {
+        padding: 9px 20px;
+        font-size: 14px;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    body {
+        padding: 100px 20px;
+    }
+    
+    h1 {
+        font-size: 3.5rem;
+        margin-bottom: 50px;
+    }
+    
+    #todo-input,
+    #add-btn,
+    #todo-list {
+        width: 650px;
+    }
+    
+    #todo-input {
+        padding: 18px 24px;
+        font-size: 17px;
+        margin-bottom: 18px;
+    }
+    
+    #add-btn {
+        padding: 18px 24px;
+        font-size: 17px;
+        margin-bottom: 50px;
+    }
+    
+    #todo-list {
+        padding: 28px;
+    }
+    
+    #todo-list li {
+        padding: 18px 22px;
+        margin-bottom: 14px;
+        gap: 18px;
+    }
+    
+    #todo-list li span {
+        font-size: 17px;
+    }
+    
+    #todo-list li button {
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+}
+
+/* Mobile (small devices) */
+@media (max-width: 480px) {
+    body {
+        padding: 40px 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+        margin-bottom: 25px;
+    }
+    
+    #todo-input,
+    #add-btn,
+    #todo-list {
+        width: 100%;
+    }
+    
+    #todo-input {
+        padding: 14px 16px;
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+    
+    #add-btn {
+        padding: 14px 16px;
+        font-size: 15px;
+        margin-bottom: 30px;
+    }
+    
+    #todo-list {
+        padding: 15px;
+    }
+    
+    #todo-list li {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    
+    #todo-list li span {
+        font-size: 14px;
+    }
+    
+    #todo-list li button {
+        padding: 6px 14px;
+        font-size: 12px;
+    }
+    
+    #todo-list li input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* -------------------- ACCESSIBILITY & ENHANCEMENTS -------------------- */
+/* Focus visible for keyboard navigation */
+#todo-input:focus-visible,
+#add-btn:focus-visible,
+#todo-list li input:focus-visible,
+#todo-list li button:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 3px;
+    border-radius: 8px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    #todo-list li,
+    #add-btn,
+    #todo-input {
+        animation: none;
+        transition: none;
+    }
+    
+    #todo-list li:hover {
+        transform: none;
+    }
+    
+    #add-btn:hover {
+        transform: none;
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 100%);
+    }
+    
+    #todo-list {
+        background: rgba(31, 41, 55, 0.98);
+    }
+    
+    #todo-list li {
+        background: #374151;
+        border-color: #4b5563;
+    }
+    
+    #todo-list li span {
+        color: #f3f4f6;
+    }
+    
+    #todo-list li span:hover:not([style*="line-through"]) {
+        background: #4b5563;
+    }
+    
+    #todo-list:empty::before {
+        background: #374151;
+        color: #d1d5db;
+    }
+    
+    #todo-list:empty::after {
+        color: #9ca3af;
+    }
+}
+
+/* Print styles */
+@media print {
+    body {
+        background: white;
+        padding: 20px;
+    }
+    
+    h1 {
+        color: black;
+        text-shadow: none;
+    }
+    
+    #add-btn,
+    #todo-list li button,
+    #todo-list li input[type="checkbox"] {
+        display: none;
+    }
+    
+    #todo-list {
+        background: none;
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    #todo-list li {
+        border: 1px solid #ddd;
+        page-break-inside: avoid;
+        box-shadow: none;
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection styling */
+::selection {
+    background: #667eea;
+    color: white;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46a0 100%);
+}
